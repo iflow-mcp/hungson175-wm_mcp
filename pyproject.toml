@@ -1,9 +1,9 @@
 [project]
-name = "wm-mcp"
+name = "iflow-mcp_hungson175-wm_mcp"
 version = "0.1.0"
-description = "Add your description here"
+description = "FRED Macroeconomic Data MCP Server - Access to Federal Reserve Economic Data"
 readme = "README.md"
-requires-python = ">=3.12"
+requires-python = ">=3.11"
 dependencies = [
     "colorama>=0.4.6",
     "mcp[cli]>=1.6.0",
@@ -12,3 +12,6 @@ dependencies = [
     "python-dotenv>=1.1.0",
     "requests>=2.32.3",
 ]
+
+[project.scripts]
+iflow-mcp_hungson175-wm_mcp = "fred_macroeco_server:main"

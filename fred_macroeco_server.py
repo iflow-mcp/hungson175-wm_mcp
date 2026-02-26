@@ -29,27 +29,27 @@ def get_available_series() -> Dict:
 def fetch_series_data(series_id: str, n_observations: int = 12) -> Dict:
     """
     Fetch data for a specific FRED series
-    
+
     Args:
         series_id: The FRED series identifier
         n_observations: Number of most recent observations to fetch (default: 12)
-    
+
     Returns:
         Dict containing series data and metadata
     """
     if series_id not in FRED_SERIES_DETAILS:
         raise ValueError(f"Series {series_id} not found")
-    
+
     series_info = FRED_SERIES_DETAILS[series_id]
     frequency = series_info['frequency_code']
-    
+
     # Get the data
     df = fred_client.get_series_data(
         series_id=series_id,
         frequency=frequency,
         n_limit=n_observations
     )
-    
+
     # Convert to dictionary format
     data = {
         'series_id': series_id,
@@ -57,7 +57,7 @@ def fetch_series_data(series_id: str, n_observations: int = 12) -> Dict:
         'frequency': frequency,
         'observations': df.reset_index().to_dict(orient='records')
     }
-    
+
     return data
 
 # Tool to search series
@@ -65,11 +65,11 @@ def fetch_series_data(series_id: str, n_observations: int = 12) -> Dict:
 def search_series(search_text: str, limit: int = 10) -> List[Dict]:
     """
     Search for FRED series based on text
-    
+
     Args:
         search_text: Text to search for in series descriptions
         limit: Maximum number of results to return
-    
+
     Returns:
         List of matching series information
     """
@@ -78,4 +78,8 @@ def search_series(search_text: str, limit: int = 10) -> List[Dict]:
 
 if __name__ == "__main__":
     # For development/testing
+    mcp.run("stdio")
+
+def main():
+    """Main entry point for the MCP server"""
     mcp.run("stdio")
